@@ -1,0 +1,103 @@
+{
+  "name": "nexus-md-editor",
+  "displayName": "Nexus MD Editor",
+  "description": "Theme-aware Markdown Editor/Viewer for VS Code featuring a Notion-style left sidebar, syntax-highlighted code blocks, drag-and-drop & paste attachments, and interactive knowledge graph with note backlinks & attachment nodes.",
+  "version": "1.0.0",
+  "publisher": "ragubaran",
+  "author": "Ragubaran",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Editors",
+    "Other"
+  ],
+  "activationEvents": [
+    "onCustomEditor:markdown.customEditor",
+    "onCommand:nexus-md-editor.openGraph"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "markdown.customEditor",
+        "displayName": "Nexus MD Editor",
+        "selector": [
+          {
+            "filenamePattern": "*.md"
+          },
+          {
+            "filenamePattern": "*.markdown"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "nexus-md-editor.openGraph",
+        "title": "Nexus MD Editor: Open Knowledge & Attachment Graph",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "nexus-md-editor.openCustomEditor",
+        "title": "Nexus MD Editor: Reopen with Nexus MD Editor"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "nexus-md-editor.openGraph",
+          "group": "navigation"
+        },
+        {
+          "command": "nexus-md-editor.openCustomEditor",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "nexus-md-editor.openCustomEditor",
+          "when": "resourceExtname == .md || resourceExtname == .markdown"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "nexus-md-editor.openCustomEditor",
+          "when": "resourceExtname == .md || resourceExtname == .markdown",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Nexus MD Editor",
+      "properties": {
+        "mdEditor.attachmentFolder": {
+          "type": "string",
+          "default": "assets",
+          "description": "Folder name where pasted or dropped attachment files are saved relative to the markdown file."
+        },
+        "mdEditor.wikiLinkFormat": {
+          "type": "string",
+          "enum": [
+            "markdown",
+            "wikilink"
+          ],
+          "default": "markdown",
+          "description": "Format to insert when attaching files: 'markdown' (![alt](assets/file.png)) or 'wikilink' (![[assets/file.png]])."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.75.0",
+    "typescript": "^5.0.0"
+  }
+}
